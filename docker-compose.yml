@@ -3,8 +3,6 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    ports:
-      - "8080:8080"
     environment:
       - DATABASE_URL=postgresql://myapp:myapp@db:5432/myapp?schema=public
     depends_on:
@@ -12,30 +10,25 @@ services:
         condition: service_healthy
     networks:
       - ecommerce-network
-    mem_limit: 512m
-    mem_reservation: 256m
+    # mem_limit: 512m
+    # mem_reservation: 256m
 
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    ports:
-      - "3000:3000"
     environment:
       - NEXT_PUBLIC_API_URL=http://backend:8080
-      - NEXT_PUBLIC_DOMAIN_NAME=https://filterbd.com
       - NEXT_PUBLIC_FRONT_STORE_NAME=Filter BD
     depends_on:
       - backend
     networks:
       - ecommerce-network
-    mem_limit: 512m
-    mem_reservation: 256m
+    # mem_limit: 512m
+    # mem_reservation: 256m
 
   db:
     image: postgres:17.5
-    ports:
-      - "5432:5432"
     environment:
       - POSTGRES_USER=myapp
       - POSTGRES_PASSWORD=myapp
@@ -49,8 +42,23 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
-    mem_limit: 512m
-    mem_reservation: 256m
+    # mem_limit: 512m
+    # mem_reservation: 256m
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - ecommerce-network
+    # mem_limit: 256m
+    # mem_reservation: 128m
 
 volumes:
   pg_data:
