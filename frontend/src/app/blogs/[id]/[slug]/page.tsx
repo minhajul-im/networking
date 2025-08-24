@@ -1,0 +1,103 @@
+import React from "react";
+import type { Metadata } from "next";
+import { FrontStoreDashboard } from "@/layouts/front-store";
+import { getQueryClient } from "@/lib/query-client";
+import { get_all_blog } from "@/api/routes";
+import { fetchClient } from "@/lib/fetch-client";
+import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import { BlogPage } from "@/modules/front-store/blog";
+import { BlogDetailsTypeResponse } from "@/types/post.type";
+import { FRONT_STORE_NAME } from "@/constant";
+import { getTranslations } from "next-intl/server";
+import { getSiteConfig } from "@/layouts/front-store/provider/root";
+
+interface Props {
+  params: Promise<{ id: string; slug: string }>;
+}
+
+export const generateMetadata = async ({
+  params,
+}: Props): Promise<Metadata> => {
+  const t = await getTranslations("SEO");
+
+  try {
+    const { id } = await params;
+    const url = `${get_all_blog}/${id}`;
+
+    const response = await fetchClient<BlogDetailsTypeResponse>(url);
+
+    const { blog } = response?.data;
+
+    const { siteLogo, siteName, siteUrl, favIcon } = await getSiteConfig();
+
+    return {
+      title: `${blog?.title} - ${siteName}`,
+      description: blog?.description,
+      metadataBase: new URL((siteUrl as string) || "/"),
+      keywords: t("home.keywords").split(", "),
+      alternates: {
+        canonical: "/",
+      },
+      icons: {
+        icon: favIcon,
+        apple: favIcon,
+      },
+      openGraph: {
+        title: `${blog?.title} - ${siteName}`,
+        description: blog?.description,
+        url: "/",
+        siteName: siteName,
+        type: "website",
+        images: [
+          {
+            url: blog?.image ?? (siteLogo as string),
+            width: 1200,
+            height: 630,
+            alt: `${siteName} Logo`,
+          },
+        ],
+      },
+    };
+  } catch {
+    return {
+      title: `${FRONT_STORE_NAME} - ${t("home.title")}`,
+      description: t("home.description"),
+      icons: {
+        icon: "/favicon.png",
+        apple: "/apple-touch-icon.png",
+      },
+      openGraph: {
+        title: `${FRONT_STORE_NAME} - ${t("home.title")}`,
+        description: t("home.description"),
+        images: [
+          {
+            url: "/placeholder.svg",
+            width: 1200,
+            height: 630,
+            alt: `${FRONT_STORE_NAME} Logo`,
+          },
+        ],
+      },
+    };
+  }
+};
+
+export default async function Page({ params }: Props) {
+  const { id } = await params;
+
+  const queryClient = getQueryClient();
+  const url = `${get_all_blog}/${id}`;
+
+  await queryClient.prefetchQuery({
+    queryKey: ["get_all_blog", id],
+    queryFn: () => fetchClient<BlogDetailsTypeResponse>(url),
+  });
+
+  return (
+    <FrontStoreDashboard>
+      <HydrationBoundary state={dehydrate(queryClient)}>
+        <BlogPage />
+      </HydrationBoundary>
+    </FrontStoreDashboard>
+  );
+}

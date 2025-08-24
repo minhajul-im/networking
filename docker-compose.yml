@@ -1,0 +1,60 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - DATABASE_URL=postgresql://myapp:myapp@db:5432/myapp?schema=public
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - ecommerce-network
+    mem_limit: 512m
+    mem_reservation: 256m
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://backend:8080
+      - NEXT_PUBLIC_DOMAIN_NAME=https://filterbd.com
+      - NEXT_PUBLIC_FRONT_STORE_NAME=Filter BD
+    depends_on:
+      - backend
+    networks:
+      - ecommerce-network
+    mem_limit: 512m
+    mem_reservation: 256m
+
+  db:
+    image: postgres:17.5
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=myapp
+      - POSTGRES_PASSWORD=myapp
+      - POSTGRES_DB=myapp
+    networks:
+      - ecommerce-network
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U myapp"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    mem_limit: 512m
+    mem_reservation: 256m
+
+volumes:
+  pg_data:
+
+networks:
+  ecommerce-network:
+    driver: bridge

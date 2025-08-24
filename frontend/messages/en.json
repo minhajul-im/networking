@@ -1,0 +1,420 @@
+{
+  "Header": {
+    "nav": {
+      "home": "Home",
+      "products": "Products",
+      "our_presence": "Our Presence",
+      "blogs": "Our Blogs",
+      "category": "Category",
+      "brand": "Brand",
+      "contact": "Contact",
+      "terms_and_condition": "Terms and Conditions",
+      "privacy_and_policy": "Privacy and Policy",
+      "return_policy": "Return Policy"
+    },
+    "cart": {
+      "title": "Cart",
+      "quantity": "Quantity",
+      "checkout": "Checkout",
+      "sample_label": "(Sample)",
+      "free_sample": "Free Sample",
+      "empty": "Your cart is empty",
+      "add_favorite_items": "Let's add your favorite items!"
+    },
+    "auth": {
+      "signup_text": {
+        "title": "Welcome!",
+        "sub_title": "Start your journey with Filter BD."
+      },
+      "signin_text": {
+        "title": "Welcome back!",
+        "sub_title": "Filter BD - Your healthcare companion."
+      },
+      "modal_titles": {
+        "signup": "Create Your Account",
+        "signin": "Welcome Back!",
+        "forgot_password": "Reset Your Password",
+        "new_password": "New Password Setup"
+      },
+      "user_details": "User Details",
+      "signin": "Sign In",
+      "signup": "Sign Up",
+      "signout": "Sign Out",
+      "submit": "Submit",
+      "forgot_password": "Forgot your password?",
+      "signup_success": "Account created successfully!",
+      "signin_success": "Signed in successfully!",
+      "signout_success": "Signed out successfully!",
+      "reset_password_success": "Password reset successfully!",
+      "form": {
+        "name": "Name",
+        "email_or_phone": "Email or Phone",
+        "password": "Password",
+        "forgot_password": "Forgot Password?",
+        "new_password": "New Password",
+        "placeholders": {
+          "name": "Enter Name",
+          "email_or_phone": "Enter Email or Phone",
+          "password": "Enter Password",
+          "new_password": "Enter New Password"
+        },
+        "errors": {
+          "name": "Name is required",
+          "contact": "Email or Phone is required",
+          "password": "Password is required",
+          "new_password": "New Password is required"
+        }
+      }
+    },
+    "language": "Language"
+  },
+  "Product": {
+    "brand": "Brand",
+    "category": "Category",
+    "see_more": "See More",
+    "see_less": "See Less",
+    "related_products": "Related Products",
+    "benefits": "BENEFITS",
+    "our_products": "Our Products",
+    "our_brands": "Our Brands",
+    "packet": "Packet",
+    "pis": "PIS",
+    "add_to_cart": "Add to Cart",
+    "out_of_stock": "Out of Stock",
+    "max_stock_reached": "Maximum available quantity reached",
+    "not_enough_stock": "Only {available} items available",
+    "added_to_cart": "Added to cart",
+    "in_cart": "Already in Cart",
+    "quantity_increased": "Quantity increased to {quantity}",
+    "quantity_decreased": "Quantity decreased to {quantity}",
+    "removed_from_cart": "Item removed from cart",
+    "free_shipping": "Free Shipping",
+    "return_policy": "Return Policy"
+  },
+  "Address": {
+    "title": "Delivery Address",
+    "delete_modal": {
+      "title": "Delete Address",
+      "message": "Are you sure you want to delete this address?",
+      "cancel": "Cancel",
+      "confirm": "Confirm Delete"
+    },
+    "empty_state": {
+      "title": "No Address Found",
+      "subtitle": "Add your first delivery address"
+    },
+    "toast": {
+      "create_success": "Address added successfully!",
+      "edit_success": "Address updated successfully!",
+      "delete_success": "Address removed successfully!"
+    },
+    "errors": {
+      "full_name_required": "Full name required",
+      "contact_required": "Email or phone required",
+      "invalid_contact": "Invalid email or phone",
+      "city_required": "City required",
+      "full_address_required": "Full address required"
+    },
+    "form": {
+      "labels": {
+        "fullName": "Full Name",
+        "contact": "Email or Phone",
+        "city": "City",
+        "address": "Full Address"
+      },
+      "placeholders": {
+        "fullName": "Enter full name",
+        "contact": "Enter phone or email",
+        "address": "Enter full address"
+      },
+      "buttons": {
+        "cancel": "Cancel",
+        "submit": "Submit",
+        "edit": "Edit",
+        "delete": "Delete",
+        "add_new_address": "Add New Address"
+      }
+    },
+    "cities": {
+      "dhaka": "Dhaka",
+      "chittagong": "Chittagong",
+      "rajshahi": "Rajshahi",
+      "khulna": "Khulna",
+      "barishal": "Barishal",
+      "sylhet": "Sylhet",
+      "rangpur": "Rangpur",
+      "mymensingh": "Mymensingh"
+    }
+  },
+  "Payment": {
+    "title": "Payment Method",
+    "methods": {
+      "cod": {
+        "title": "Cash on Delivery",
+        "description": "Pay when you receive",
+        "fee": "Free"
+      },
+      "bkash": {
+        "title": "bKash Payment",
+        "description": "Pay with bKash mobile banking",
+        "fee": "Free",
+        "copy_success": "bKash number copied to clipboard!",
+        "instructions": {
+          "title": "bKash Payment Instructions",
+          "description_1st": "Please send the payment to this bKash number: ",
+          "description_2nd": "After completing the payment, enter the payment details below."
+        },
+        "fields": {
+          "payment_number": "Payment Number",
+          "transaction_id": "Transaction ID"
+        },
+        "placeholders": {
+          "payment_number": "Enter your bKash number",
+          "transaction_id": "Enter transaction ID"
+        }
+      }
+    }
+  },
+  "Coupon": {
+    "label": "Coupon Code",
+    "placeholder": "Enter coupon code",
+    "apply": "Apply",
+    "success": "Coupon applied! You saved ৳{amount}",
+    "error": "Invalid coupon code",
+    "required": "Coupon code is required"
+  },
+  "Checkout": {
+    "title": "Checkout",
+    "order_summary": "Order Summary",
+    "place_order": "Place Order",
+    "success": "Order placed successfully",
+    "failure": "Order placement failed",
+    "browse_product": "Browse products",
+    "price_breakdown": {
+      "subtotal": "Subtotal",
+      "product_discount": "Product Discount",
+      "coupon_discount": "Coupon Discount",
+      "delivery_fee": "Delivery Fee",
+      "free": "Free",
+      "total": "Total"
+    },
+    "errors": {
+      "invalid_bkash": "bKash number. Use +8801X or 01X",
+      "txn_required": "Transaction ID is required",
+      "bkash_required": "bKash number is required",
+      "txn_length": "Transaction ID must be 10-12 characters",
+      "txn_invalid": "Only letters and numbers allowed",
+      "no_address": "Please select an address",
+      "no_payment": "Please select a payment method",
+      "no_delivery": "Delivery information is missing",
+      "empty_cart": "At least one order item is required",
+      "for_bkash_payment": "paymentNumber and transactionId are required for bKash payments",
+      "product_id_or_sample_id": "Product ID or Sample ID is required",
+      "cart_empty_title": "Your cart is empty",
+      "cart_empty_desc": "Add some awesome items to see your order summary!"
+    }
+  },
+  "OurPresence": {
+    "title": {
+      "first_phase": "Our",
+      "second_phase": "Presence"
+    },
+    "description": {
+      "first": "Filter BD is not just an organization, but a symbol of health protection for all our customers. We are proud to announce that we are building a network of reliable distributors and wholesalers across the country, who are constantly committed to delivering our products to the right consumers.",
+      "second": "Here you will find the names, addresses, and contact information of our partners nationwide — so that you can easily contact your nearest supplier or distributor.",
+      "third": "Your trust is our strength in this journey of health-friendly filters."
+    },
+
+    "card": {
+      "first": {
+        "title": "Our Distributer",
+        "description": "Explore our distributors and find a partner that aligns with your vision and goals."
+      },
+      "second": {
+        "title": "Our Wholesaler",
+        "description": "Discover our wholesalers and find a supplier that meets your needs and exceeds your expectations."
+      },
+      "third": {
+        "title": "Our Retailer",
+        "description": "Discover our retailers and find a distributor that aligns with your vision and goals."
+      }
+    },
+    "table": {
+      "title": "Our Distributer & Wholesaler List",
+      "copy_text": "Number copied!",
+      "select_type": "Select Type",
+      "wholesaler": "Wholesaler",
+      "distributor": "Distributor",
+      "retailer": "Retailer",
+      "header": {
+        "sl_no": "SL NO",
+        "name": "Name",
+        "type": "Type",
+        "status": "Status",
+        "phone": "Phone",
+        "address": "Address",
+        "thana": "Thana",
+        "district": "District"
+      }
+    }
+  },
+  "Sample": {
+    "free": "Free",
+    "free_sample": "Free Sample",
+    "title_limit": "Free Sample Limit!",
+    "description_limit": "You've already added a free sample. Additional samples will be charged. Proceed?",
+    "buttons": {
+      "order_sample": "Order Free Sample",
+      "cancel": "Cancel",
+      "confirm": "Confirm"
+    }
+  },
+  "DeliveryInfo": {
+    "title": "Delivery Information",
+    "inside_dhaka": "Inside Dhaka",
+    "outside_dhaka": "Outside Dhaka",
+    "delivery_time": "Delivery within {day} days",
+    "free_sample": "Free Sample Available",
+    "delivery_charge": "Only Delivery Charge"
+  },
+  "OrderSuccess": {
+    "link_copy": "Link Copied!",
+    "title": "Order Complete",
+    "thank_you": "Thank you for your purchase",
+    "order_details": "Order Details",
+    "confirmed": "Confirmed",
+    "order_number": "Order Number",
+    "total_amount": "Total Amount",
+    "currency": "৳ {value}",
+    "continue_shopping": "Continue Shopping",
+    "view_order_details": "View Order Details",
+    "confirmation_call": "We will call you to confirm your order"
+  },
+  "OrderFailure": {
+    "title": "Order Failed",
+    "subtitle": "We could not process your order",
+    "default_error_message": "Your payment method was declined",
+    "error_instruction": "Please check your payment details and try again",
+    "error_code_label": "Error Code",
+    "try_again_button": "Try Again",
+    "contact_support_button": "Contact Support",
+    "footer_message": "Do not worry, contact us if you have any questions about your order. We are here to help."
+  },
+  "Faq": {
+    "title": "Frequently Asked Questions"
+  },
+  "Loading": {
+    "title": "Loading...",
+    "message": "Please wait while we prepare your content"
+  },
+  "Footer": {
+    "menu_title": "Menu",
+    "our_policy": "Our Policy"
+  },
+  "Blog": {
+    "all_blogs": "All Blogs",
+    "published_on": "Published on",
+    "back_to_blogs": "Back to Blogs",
+    "our_latest_blogs": "Our Latest Blogs"
+  },
+  "Contact": {
+    "get_in": "Get in",
+    "touch": "Touch",
+    "page_subtitle": "We'd love to hear from you. Reach out to us through any of the channels below and we'll get back to you as soon as possible.",
+    "contact_methods": {
+      "phone": "Phone",
+      "email": "Email",
+      "location": "Location"
+    },
+    "business_hours": {
+      "title": "Business Hours",
+      "weekdays": "Monday - Friday",
+      "weekdays_time": "9:00 AM - 6:00 PM",
+      "saturday": "Saturday",
+      "saturday_time": "10:00 AM - 4:00 PM",
+      "sunday": "Sunday",
+      "sunday_time": "Closed",
+      "timezone_note": "All times are in Eastern Standard Time (EST)"
+    }
+  },
+  "OrderOnProgress": {
+    "back_button": "Back to Home",
+    "main_title": "We're Working on Something",
+    "amazing_text": "Amazing!",
+    "subtitle": "Hey there! We're currently building your order details page to give you the best experience possible.",
+    "feature_card": {
+      "title": "Next Update Coming Soon! 🚀",
+      "description": "In our next update, you'll be able to view detailed information about your orders, track shipments in real-time, download invoices, and manage your entire purchase history - all from this page!",
+      "features": [
+        { "icon": "📦", "text": "Order Tracking" },
+        { "icon": "📄", "text": "Invoice Downloads" }
+      ],
+      "buttons": {
+        "continue_shopping": "Continue Shopping",
+        "contact_support": "Contact Support"
+      }
+    },
+    "progress_text": "Development Progress:",
+    "progress_percentage": "85%"
+  },
+  "NoDataFound": {
+    "no_products_title": "No products found",
+    "no_products_description": "We couldn't find any products matching",
+    "search_suggestion": "Try different keywords or browse our popular categories"
+  },
+  "SEO": {
+    "home": {
+      "title": "Welcome",
+      "description": "FilterBD - Your healthcare companion. Discover a world of medical products and services, all in one place. Shop now and experience the convenience of online healthcare at your fingertips.",
+      "keywords": "Healthcare, Medical, Products, Services, Online, Convenience, FilterBD, Filters"
+    },
+    "product": {
+      "title": "All Products",
+      "description": "Discover a wide range of medical products and services, all in one place. Shop now and experience the convenience of online healthcare at your fingertips."
+    },
+    "blog": {
+      "title": "All Blogs",
+      "description": "Discover a wide range of medical products and services, all in one place. Shop now and experience the convenience of online healthcare at your fingertips."
+    },
+    "checkout": {
+      "title": "Checkout",
+      "description": "Discover a wide range of medical products and services, all in one place. Shop now and experience the convenience of online healthcare at your fingertips."
+    },
+    "orders": {
+      "title": "My Orders",
+      "description": "Discover a wide range of medical products and services, all in one place. Shop now and experience the convenience of online healthcare at your fingertips."
+    },
+    "contact": {
+      "title": "Contact Us",
+      "description": "Discover a wide range of medical products and services, all in one place. Shop now and experience the convenience of online healthcare at your fingertips."
+    },
+    "our_presence": {
+      "title": "Our Presence",
+      "description": "Discover a wide range of medical products and services, all in one place. Shop now and experience the convenience of online healthcare at your fingertips."
+    },
+    "server": {
+      "title": "500 - Server Error",
+      "description": "Oops! Something went wrong on our end.",
+      "service_unavailable": "Service Temporarily Unavailable",
+      "retry_attempts": "Retry attempts: {count}",
+      "return_home": "Return Home",
+      "try_again": "Try Again",
+      "checking": "Checking...",
+      "support": "If the problem persists, please contact our support team.",
+      "apology": "We apologize for the inconvenience.",
+      "auto_check": "Auto-checking server status every 30 seconds..."
+    },
+    "error": {
+      "title": "Oops! Something went wrong",
+      "meta_description": "Discover a wide range of medical products and services, all in one place. Shop now and experience the convenience of online healthcare at your fingertips.",
+      "description": "We encountered an unexpected error. Don't worry, our team has been notified and we're working on it.",
+      "try_again": "Try Again",
+      "go_home": "Go Home",
+      "error_message": "Error"
+    },
+    "not_found": {
+      "title": "Page Not Found",
+      "description": "Discover a wide range of medical products and services, all in one place. Shop now and experience the convenience of online healthcare at your fingertips."
+    }
+  }
+}
