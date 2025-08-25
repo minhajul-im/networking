@@ -44,15 +44,8 @@ export const AdminSigninPage = () => {
                 required={true}
                 placeholder="Enter Password"
                 error={errors.password?.message}
-                {...register("password")}>
-                <div className="flex items-center gap-2">
-                  <Link
-                    href="/admin/forgot-password"
-                    className="text-sm underline-offset-2 hover:underline">
-                    Forgot your password?
-                  </Link>
-                </div>
-              </InputField>
+                {...register("password")}
+              />
 
               <Button type="submit" isLoading={isPending} disabled={isPending}>
                 Sign in

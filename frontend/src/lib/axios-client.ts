@@ -1,10 +1,10 @@
 import axios from "axios";
 
 import { getLocalStorage } from "@/helper/helper";
-const base_url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/api`;
+import { BASE_URL } from "@/constant";
 
 const axiosClient = axios.create({
-  baseURL: base_url,
+  baseURL: BASE_URL,
 });
 
 axiosClient.interceptors.request.use(
