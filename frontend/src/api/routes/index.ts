@@ -1,6 +1,7 @@
 export const admin_signin = "/admin/auth/signin";
 export const admin_signout = "/admin/auth/signout";
 export const admin_profile = "/admin/profile";
+export const admin_profile_update = "/admin/profile/update";
 export const user_signup = "/auth/signup";
 export const user_signin = "/auth/signin";
 export const user_forgot = "/auth/forgot";
