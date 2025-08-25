@@ -7,10 +7,11 @@ import {
   updateStatusPromoCode,
   usePromoCode,
 } from "../controllers/promoCodeController";
+import { authAdminMiddleware } from "../middlewares/authAdminMiddleware";
 
 const router = express.Router();
 
-router.get("/", async (req: Request, res: Response) => {
+router.get("/", authAdminMiddleware, async (req: Request, res: Response) => {
   await getPromoCodes(req, res);
 });
 
@@ -18,20 +19,36 @@ router.post("/use", async (req: Request, res: Response) => {
   await usePromoCode(req, res);
 });
 
-router.post("/store", async (req: Request, res: Response) => {
-  await storePromoCode(req, res);
-});
+router.post(
+  "/store",
+  authAdminMiddleware,
+  async (req: Request, res: Response) => {
+    await storePromoCode(req, res);
+  }
+);
 
-router.patch("/update/:id", async (req: Request, res: Response) => {
-  await updatePromoCode(req, res);
-});
+router.patch(
+  "/update/:id",
+  authAdminMiddleware,
+  async (req: Request, res: Response) => {
+    await updatePromoCode(req, res);
+  }
+);
 
-router.patch("/update-status/:id", async (req: Request, res: Response) => {
-  await updateStatusPromoCode(req, res);
-});
+router.patch(
+  "/update-status/:id",
+  authAdminMiddleware,
+  async (req: Request, res: Response) => {
+    await updateStatusPromoCode(req, res);
+  }
+);
 
-router.delete("/delete/:id", async (req: Request, res: Response) => {
-  await deletePromoCode(req, res);
-});
+router.delete(
+  "/delete/:id",
+  authAdminMiddleware,
+  async (req: Request, res: Response) => {
+    await deletePromoCode(req, res);
+  }
+);
 
 export default router;

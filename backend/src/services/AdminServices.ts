@@ -12,10 +12,10 @@ export class AdminServices {
 
     return admin;
   }
-  static async updateAdmin(email: string, updateData: AdminUpdateType) {
+  static async updateAdmin(email: string, data: AdminUpdateType) {
     const admin = await prisma.admin.update({
       where: { email },
-      data: updateData,
+      data,
       select: {
         id: true,
         name: true,

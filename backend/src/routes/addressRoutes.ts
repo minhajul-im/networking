@@ -18,16 +18,28 @@ router.get("/user", authUserMiddleware, async (req: Request, res: Response) => {
   await getUserAddress(req, res);
 });
 
-router.post("/store", async (req: Request, res: Response) => {
-  await storeAddress(req, res);
-});
+router.post(
+  "/store",
+  authUserMiddleware,
+  async (req: Request, res: Response) => {
+    await storeAddress(req, res);
+  }
+);
 
-router.patch("/update/:id", async (req: Request, res: Response) => {
-  await updateAddress(req, res);
-});
+router.patch(
+  "/update/:id",
+  authUserMiddleware,
+  async (req: Request, res: Response) => {
+    await updateAddress(req, res);
+  }
+);
 
-router.delete("/delete/:id", async (req: Request, res: Response) => {
-  await deleteAddress(req, res);
-});
+router.delete(
+  "/delete/:id",
+  authUserMiddleware,
+  async (req: Request, res: Response) => {
+    await deleteAddress(req, res);
+  }
+);
 
 export default router;

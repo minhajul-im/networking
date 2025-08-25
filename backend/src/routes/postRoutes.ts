@@ -7,17 +7,19 @@ import {
   storePost,
   updatePost,
 } from "../controllers/postController";
+import { authAdminMiddleware } from "../middlewares/authAdminMiddleware";
 
 const files = [{ name: "images", maxCount: 1 }];
 
 const router = express.Router();
 
-router.get("/", async (req: Request, res: Response) => {
+router.get("/", authAdminMiddleware, async (req: Request, res: Response) => {
   await getPosts(req, res);
 });
 
 router.post(
   "/store",
+  authAdminMiddleware,
   uploadFileMiddleware.fields(files),
   async (req: Request, res: Response) => {
     await storePost(req, res);
@@ -26,14 +28,19 @@ router.post(
 
 router.patch(
   "/update/:id",
+  authAdminMiddleware,
   uploadFileMiddleware.fields(files),
   async (req: Request, res: Response) => {
     await updatePost(req, res);
   }
 );
 
-router.delete("/delete/:id", async (req: Request, res: Response) => {
-  await deletePost(req, res);
-});
+router.delete(
+  "/delete/:id",
+  authAdminMiddleware,
+  async (req: Request, res: Response) => {
+    await deletePost(req, res);
+  }
+);
 
 export default router;

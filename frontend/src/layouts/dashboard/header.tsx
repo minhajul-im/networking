@@ -11,7 +11,6 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { LayoutDashboard } from "lucide-react";
 import { AdminProfileDropdown } from "./admin-profile";
 import { usePathname } from "next/navigation";
@@ -45,12 +44,7 @@ export const AdminHeader = () => {
         </Breadcrumb>
       </nav>
       <nav className="flex items-center justify-between gap-2 px-4">
-        <AdminProfileDropdown>
-          <Avatar className="cursor-pointer">
-            <AvatarImage src="" alt="Admin" />
-            <AvatarFallback>A</AvatarFallback>
-          </Avatar>
-        </AdminProfileDropdown>
+        <AdminProfileDropdown />
       </nav>
     </header>
   );
