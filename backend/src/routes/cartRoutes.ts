@@ -8,16 +8,25 @@ import {
   storeCart,
   updateCart,
 } from "../controllers/cartController";
+import { authAdminMiddleware } from "../middlewares/authAdminMiddleware";
 
 const router = express.Router();
 
-router.get("/admin/cart", async (req: Request, res: Response) => {
-  await getAllCart(req, res);
-});
+router.get(
+  "/admin/cart",
+  authAdminMiddleware,
+  async (req: Request, res: Response) => {
+    await getAllCart(req, res);
+  }
+);
 
-router.get("/admin/cart/delete-all", async (req: Request, res: Response) => {
-  await deleteAllCart(req, res);
-});
+router.get(
+  "/admin/cart/delete-all",
+  authAdminMiddleware,
+  async (req: Request, res: Response) => {
+    await deleteAllCart(req, res);
+  }
+);
 
 router.get(
   "/user/cart",
