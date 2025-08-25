@@ -3,6 +3,8 @@ interface City {
   value: number;
 }
 
+export const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+
 export const cities: City[] = [
   { label: "Dhaka", value: 1 },
   { label: "Chittagong", value: 2 },

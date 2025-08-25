@@ -1,6 +1,5 @@
+import { BASE_URL } from "@/constant";
 import { getLocalStorage } from "@/helper/helper";
-
-const BASE_URL = `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/api`;
 
 type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
